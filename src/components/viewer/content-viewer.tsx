@@ -12,6 +12,7 @@ import { getMe } from "@/services/user.service";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import VideoPlayer from "./video-player";
 
 interface Props {
   open: boolean;
@@ -81,8 +82,6 @@ export default function ContentViewer({
 }: Props) {
   const embedUrl = getEmbedUrl(url, type);
 
-  console.log("Embed URL:", embedUrl); // Debug: cek URL yang dihasilkan
-
   const [user, setUser] = useState<null | {
     name: string;
     email: string;
@@ -105,6 +104,58 @@ export default function ContentViewer({
       fetchUser(); // 🔥 hanya fetch saat viewer dibuka
     }
   }, [open]);
+
+  // Video file langsung (R2 presigned / mp4) pakai player sendiri; Drive & dokumen pakai iframe.
+  const isFileVideo =
+    type === "video" && !!url && !url.includes("drive.google.com");
+
+  const watermark = user && (
+    <div
+      className="
+                absolute
+                inset-0
+                z-[199]
+                pointer-events-none
+                flex
+                flex-wrap
+                text-black
+                opacity-8
+                text-2xl md:text-3xl
+                font-bold
+              "
+    >
+      {Array.from({ length: 18 }).map((_, i) => (
+        <div
+          key={i}
+          className="
+                    w-1/3
+                    rotate-[-25deg]
+                    text-center
+                    py-6
+                  "
+        >
+          {user.name}
+        </div>
+      ))}
+    </div>
+  );
+
+  const logo = (
+    <Image
+      src="/images/logo_syndrome.svg"
+      alt="Syndrome UKAI"
+      width={50}
+      height={50}
+      className="
+              absolute
+              top-2
+              right-2
+              z-[210]
+              opacity-80
+              pointer-events-none
+            "
+    />
+  );
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -169,48 +220,22 @@ export default function ContentViewer({
 
         {/* CONTENT */}
         <div className="flex-1 bg-black relative z-0 min-h-0">
-          {/* IFRAME */}
-          <iframe
-            src={embedUrl}
-            className="w-full h-full block border-0 relative z-0"
-            allow="autoplay; fullscreen"
-          />
-
-          {/* WATERMARK */}
-          {user && (
-            <div
-              className="
-                absolute
-                inset-0
-                z-[199]
-                pointer-events-none
-                flex
-                flex-wrap
-                text-black
-                opacity-8
-                text-2xl md:text-3xl
-                font-bold
-              "
-            >
-              {Array.from({ length: 18 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="
-                    w-1/3
-                    rotate-[-25deg]
-                    text-center
-                    py-6
-                  "
-                >
-                  {user.name}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* PROTECTION OVERLAY (pojok kanan) */}
-          <div
-            className={`
+          {isFileVideo ? (
+            <VideoPlayer src={url}>
+              {watermark}
+              {logo}
+            </VideoPlayer>
+          ) : (
+            <>
+              <iframe
+                src={embedUrl}
+                className="w-full h-full block border-0 relative z-0"
+                allow="autoplay; fullscreen"
+              />
+              {watermark}
+              {/* PROTECTION OVERLAY (pojok kanan) */}
+              <div
+                className={`
               absolute
               top-0.5
               right-0.5
@@ -225,23 +250,11 @@ export default function ContentViewer({
               z-[200]
               ${type === "document" ? "bg-[#1e1e1e]/80" : "bg-black/80"}
   `}
-          />
+              />
 
-          {/* LOGO OVERLAY */}
-          <Image
-            src="/images/logo_syndrome.svg"
-            alt="Syndrome UKAI"
-            width={50}
-            height={50}
-            className="
-              absolute
-              top-2
-              right-2
-              z-[210]
-              opacity-80
-              pointer-events-none
-            "
-          />
+              {logo}
+            </>
+          )}
         </div>
       </DialogContent>
     </Dialog>
