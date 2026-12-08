@@ -7,7 +7,11 @@ import AttendanceTutorialDialog from "@/components/jadwal/attendance-tutorial-di
 import CalendarGrid from "@/components/jadwal/calendar-grid";
 import CalendarNavigation from "@/components/jadwal/calendar-navigation";
 import ScheduleDetailDialog from "@/components/jadwal/schedule-detail-dialog";
-import { getSchedules, toSchedule } from "@/services/schedule.service";
+import {
+  getScheduleMateriSummary,
+  getSchedules,
+  toSchedule,
+} from "@/services/schedule.service";
 
 import type { Schedule } from "@/types/schedule";
 
@@ -79,6 +83,9 @@ export default function JadwalKelasPage() {
    */
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [loading, setLoading] = useState(true);
+  const [lampiranCounts, setLampiranCounts] = useState<Record<string, number>>(
+    {},
+  );
   const [error, setError] = useState<string | null>(null);
 
   /*
@@ -112,6 +119,11 @@ export default function JadwalKelasPage() {
       }
 
       try {
+        // indikator lampiran tidak boleh menggagalkan jadwal
+        getScheduleMateriSummary(token)
+          .then((res) => setLampiranCounts(res.data ?? {}))
+          .catch(console.error);
+
         const result = await getSchedules(token);
 
         setSchedules(
@@ -315,6 +327,7 @@ export default function JadwalKelasPage() {
                 calendar={calendar}
                 schedules={schedules}
                 onScheduleClick={handleScheduleClick}
+                lampiranCounts={lampiranCounts}
               />
             )}
           </div>

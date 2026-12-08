@@ -9,6 +9,7 @@ interface Props {
   calendar: (Date | null)[][];
   schedules: Schedule[];
   onScheduleClick: (schedule: Schedule) => void;
+  lampiranCounts?: Record<string, number>;
 }
 
 function formatDateKey(date: Date) {
@@ -25,6 +26,7 @@ export default function CalendarGrid({
   calendar,
   schedules,
   onScheduleClick,
+  lampiranCounts = {},
 }: Props) {
   const today = new Date();
 
@@ -110,6 +112,7 @@ export default function CalendarGrid({
                       key={schedule.id}
                       schedule={schedule}
                       onClick={onScheduleClick}
+                      lampiranCount={lampiranCounts[schedule.id] ?? 0}
                     />
                   ))}
                 </div>

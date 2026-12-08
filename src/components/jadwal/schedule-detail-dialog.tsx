@@ -31,6 +31,7 @@ import type { CheckInPayload } from "@/services/schedule.service";
 import type { AttendanceStatus, Schedule } from "@/types/schedule";
 import CheckInLocationIndicator from "./check-in-location-indicator";
 import LateAttendanceDialog from "./late-attendance-dialog";
+import ScheduleMateriList from "./schedule-materi-list";
 import { useCheckInLocation } from "./use-check-in-location";
 
 interface Props {
@@ -81,7 +82,7 @@ function getWibNow() {
     Number(values.day),
     Number(values.hour),
     Number(values.minute),
-    Number(values.second)
+    Number(values.second),
   );
 }
 
@@ -195,8 +196,8 @@ export default function ScheduleDetailDialog({
 
           const attendanceRecorded = Boolean(
             attendance.sudah_absen ||
-              attendance.id_absensi_peserta != null ||
-              status === "HADIR"
+            attendance.id_absensi_peserta != null ||
+            status === "HADIR",
           );
 
           setDetail((current) =>
@@ -223,18 +224,18 @@ export default function ScheduleDetailDialog({
                   kehadiran_disahkan:
                     attendance.kehadiran_disahkan ?? current.kehadiran_disahkan,
                 }
-              : current
+              : current,
           );
           setCheckedIn((current) => current || attendanceRecorded);
           setAttendanceStatus(
             attendance.status_kehadiran ??
               currentSchedule.status_kehadiran ??
-              null
+              null,
           );
         } else {
           console.error(
             "Gagal mengambil status kehadiran:",
-            attendanceResult.reason
+            attendanceResult.reason,
           );
         }
       } catch (requestError) {
@@ -289,18 +290,18 @@ export default function ScheduleDetailDialog({
   // GPS hanya dipantau selama tombol absensi offline memang bisa dipakai.
   const locationWatchEnabled = Boolean(
     open &&
-      detail &&
-      detail.meeting_type !== "online" &&
-      attendanceAvailable &&
-      mentorStatus === "BERLANGSUNG" &&
-      !checkedIn &&
-      !detail.sudah_absen &&
-      detail.id_absensi_peserta == null
+    detail &&
+    detail.meeting_type !== "online" &&
+    attendanceAvailable &&
+    mentorStatus === "BERLANGSUNG" &&
+    !checkedIn &&
+    !detail.sudah_absen &&
+    detail.id_absensi_peserta == null,
   );
   const checkInLocation = useCheckInLocation(
     detail?.id,
     token,
-    locationWatchEnabled
+    locationWatchEnabled,
   );
 
   if (!detail) return null;
@@ -320,9 +321,9 @@ export default function ScheduleDetailDialog({
     ? isApproved || detail.kehadiran_disahkan === true
     : Boolean(
         hasAttendanceRecord ||
-          checkedIn ||
-          attendanceStatus?.trim().toUpperCase() === "HADIR" ||
-          detail.kehadiran_disahkan
+        checkedIn ||
+        attendanceStatus?.trim().toUpperCase() === "HADIR" ||
+        detail.kehadiran_disahkan,
       );
 
   const waitingForMentor = mentorStatus === "BELUM_MULAI";
@@ -368,7 +369,7 @@ export default function ScheduleDetailDialog({
               status_verifikasi: "tidak_perlu_verifikasi",
               kehadiran_disahkan: true,
             }
-          : current
+          : current,
       );
 
       setAttendanceAvailable(false);
@@ -378,7 +379,7 @@ export default function ScheduleDetailDialog({
       setError(
         requestError instanceof Error
           ? requestError.message
-          : "Kehadiran belum dapat ditandai."
+          : "Kehadiran belum dapat ditandai.",
       );
       void refreshMentorStatus();
     } finally {
@@ -389,231 +390,207 @@ export default function ScheduleDetailDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
-        <DialogContent className="max-w-md overflow-hidden rounded-2xl p-0 [&>button]:hidden">
-          <DialogHeader className="border-b bg-muted/30 px-6 py-5">
+        <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-md flex-col gap-0 overflow-hidden rounded-2xl p-0 [&>button]:hidden">
+          <DialogHeader className="flex-row items-center gap-3 space-y-0 border-b px-4 py-3.5 text-left sm:px-5">
+            <div
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                isOnline
+                  ? "bg-accent-blue/10 text-accent-blue"
+                  : "bg-primary/10 text-primary"
+              }`}
+            >
+              {isOnline ? (
+                <Video className="h-5 w-5" />
+              ) : (
+                <MapPin className="h-5 w-5" />
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <DialogTitle className="truncate text-base font-semibold">
+                {detail.name}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground">
+                {isOnline ? "Pertemuan Online" : "Pertemuan Offline"}
+              </DialogDescription>
+            </div>
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground"
               aria-label="Tutup"
             >
               <X className="h-5 w-5" />
             </button>
-            <DialogTitle className="pr-8 text-lg font-semibold">
-              Detail Pertemuan
-            </DialogTitle>
-            <DialogDescription className="sr-only">
-              Detail jadwal kelas dan informasi kehadiran peserta.
-            </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-5 px-6 py-5">
-            <div>
-              <h2 className="text-base font-semibold">{detail.name}</h2>
-              <div
-                className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
-                  isOnline
-                    ? "bg-accent-blue/10 text-accent-blue"
-                    : "bg-muted text-primary"
-                }`}
-              >
-                {isOnline ? (
-                  <Video className="h-3.5 w-3.5" />
-                ) : (
-                  <MapPin className="h-3.5 w-3.5" />
-                )}
-                {isOnline ? "Pertemuan Online" : "Pertemuan Offline"}
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
-                  <CalendarDays className="h-4 w-4 text-primary" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Tanggal</p>
-                  <p className="mt-0.5 text-sm font-medium">
-                    {formatDate(detail.date)}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
-                  <Clock className="h-4 w-4 text-primary" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Waktu</p>
-                  <p className="mt-0.5 text-sm font-medium">
-                    {detail.start_time} - {detail.end_time} WIB
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
-                  <User className="h-4 w-4 text-primary" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Mentor</p>
-                  <p className="mt-0.5 text-sm font-medium">
-                    {detail.mentor || "Belum ditentukan"}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
-                  {isOnline ? (
-                    <Video className="h-4 w-4 text-primary" />
-                  ) : (
-                    <MapPin className="h-4 w-4 text-primary" />
-                  )}
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">
-                    {isOnline ? "Platform" : "Lokasi"}
-                  </p>
-                  <p className="mt-0.5 truncate text-sm font-medium">
-                    {detail.location || "Belum ditentukan"}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
-                  <NotebookPen className="h-4 w-4 text-primary" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">Topik</p>
-                  <p className="mt-0.5 whitespace-pre-wrap text-sm font-medium">
-                    {detail.topik || "Belum tersedia"}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
-                  <StickyNote className="h-4 w-4 text-primary" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">Catatan</p>
-                  <p className="mt-0.5 whitespace-pre-wrap text-sm font-medium">
-                    {detail.catatan || "Tidak ada catatan"}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-3 border-t pt-4">
-              {loadingDetail ? (
+          <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                {
+                  icon: CalendarDays,
+                  label: "Tanggal",
+                  value: formatDate(detail.date),
+                  wide: true,
+                },
+                {
+                  icon: Clock,
+                  label: "Waktu",
+                  value: `${detail.start_time} - ${detail.end_time} WIB`,
+                },
+                {
+                  icon: User,
+                  label: "Mentor",
+                  value: detail.mentor || "Belum ditentukan",
+                },
+              ].map(({ icon: Icon, label, value, wide }) => (
                 <div
-                  className="flex items-center justify-center gap-2"
-                  role="status"
+                  key={label}
+                  className={`flex items-center gap-2.5 rounded-xl bg-muted/50 px-3 py-2.5 ${wide ? "col-span-2" : ""}`}
                 >
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  {/* Memuat status kehadiran... */}
+                  <Icon className="h-4 w-4 shrink-0 text-primary" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] text-muted-foreground">{label}</p>
+                    <p className="truncate text-sm font-medium">{value}</p>
+                  </div>
                 </div>
-              ) : hasAttended ? (
-                <div className="flex items-center justify-center gap-2 rounded-xl dark:bg-green-100 px-4 py-2.5 text-sm font-semibold dark:text-green-800 transition-colors bg-green-900/40 text-green-300">
-                  <CheckCircle2 className="h-4 w-4" />
-                  {isLateSubmission ? "Absensi susulan disetujui" : "Hadir"}
-                </div>
-              ) : isPending ? (
-                <div className="flex items-center justify-center gap-2 rounded-xl dark:bg-amber-100 px-4 py-2.5 text-sm font-semibold dark:text-amber-800 transition-colors bg-amber-900/40 text-amber-300">
-                  <CheckCircle2 className="h-4 w-4" />
-                  Absensi susulan berhasil
-                </div>
-              ) : isRejected ? (
-                <div className="rounded-xl dark:bg-red-100 px-4 py-3 text-sm font-medium dark:text-red-800 transition-colors bg-red-900/40 text-red-300">
-                  Pengajuan absensi susulan ditolak. Silakan hubungi admin untuk
-                  informasi lebih lanjut.
-                </div>
-              ) : canSubmitLateAttendance ? (
+              ))}
+            </div>
+
+            {(detail.topik || detail.catatan) && (
+              <div className="space-y-2 rounded-xl border px-3 py-2.5 text-sm">
+                {detail.topik && (
+                  <div className="flex gap-2.5">
+                    <NotebookPen className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <p className="whitespace-pre-wrap break-words">
+                      <span className="text-muted-foreground">Topik: </span>
+                      {detail.topik}
+                    </p>
+                  </div>
+                )}
+                {detail.catatan && (
+                  <div className="flex gap-2.5">
+                    <StickyNote className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <p className="whitespace-pre-wrap break-words">
+                      <span className="text-muted-foreground">Catatan: </span>
+                      {detail.catatan}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {token && (
+              <ScheduleMateriList scheduleId={detail.id} token={token} />
+            )}
+          </div>
+
+          <div className="space-y-3 border-t bg-muted/20 px-4 py-4 sm:px-5">
+            {loadingDetail ? (
+              <div
+                className="flex items-center justify-center gap-2"
+                role="status"
+              >
+                <Loader2 className="h-4 w-4 animate-spin" />
+                {/* Memuat status kehadiran... */}
+              </div>
+            ) : hasAttended ? (
+              <div className="flex items-center justify-center gap-2 rounded-xl dark:bg-green-100 px-4 py-2.5 text-sm font-semibold dark:text-green-800 transition-colors bg-green-900/40 text-green-300">
+                <CheckCircle2 className="h-4 w-4" />
+                {isLateSubmission ? "Absensi susulan disetujui" : "Hadir"}
+              </div>
+            ) : isPending ? (
+              <div className="flex items-center justify-center gap-2 rounded-xl dark:bg-amber-100 px-4 py-2.5 text-sm font-semibold dark:text-amber-800 transition-colors bg-amber-900/40 text-amber-300">
+                <CheckCircle2 className="h-4 w-4" />
+                Absensi susulan berhasil
+              </div>
+            ) : isRejected ? (
+              <div className="rounded-xl dark:bg-red-100 px-4 py-3 text-sm font-medium dark:text-red-800 transition-colors bg-red-900/40 text-red-300">
+                Pengajuan absensi susulan ditolak. Silakan hubungi admin untuk
+                informasi lebih lanjut.
+              </div>
+            ) : canSubmitLateAttendance ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setError(null);
+                  setLateDialogOpen(true);
+                }}
+                className="mx-auto flex items-center justify-center gap-2 rounded-xl dark:bg-amber-600 px-5 py-2.5 text-sm font-semibold dark:text-white transition-colors dark:hover:bg-amber-700 bg-amber-500 text-[#1f1712] hover:bg-amber-400"
+              >
+                <Clock className="h-4 w-4" />
+                Ajukan Absensi Susulan
+              </button>
+            ) : (
+              <>
+                <CheckInLocationIndicator location={checkInLocation} />
+
                 <button
                   type="button"
-                  onClick={() => {
-                    setError(null);
-                    setLateDialogOpen(true);
-                  }}
-                  className="mx-auto flex items-center justify-center gap-2 rounded-xl dark:bg-amber-600 px-5 py-2.5 text-sm font-semibold dark:text-white transition-colors dark:hover:bg-amber-700 bg-amber-500 text-[#1f1712] hover:bg-amber-400"
+                  disabled={
+                    !attendanceAvailable ||
+                    checkingIn ||
+                    hasAttendanceRecord ||
+                    waitingForMentor ||
+                    (!isOnline && checkInLocation.phase !== "ready")
+                  }
+                  onClick={handleCheckIn}
+                  className={`mx-auto flex w-auto items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 ${
+                    !isOnline && checkInLocation.phase === "ready"
+                      ? "scale-105 shadow-lg shadow-primary/30 ring-2 ring-emerald-500/50 ring-offset-2 ring-offset-background"
+                      : ""
+                  }`}
                 >
-                  <Clock className="h-4 w-4" />
-                  Ajukan Absensi Susulan
+                  {checkingIn ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <>
+                      {!isOnline && checkInLocation.phase === "ready" && (
+                        <CheckCircle2 className="h-4 w-4" />
+                      )}
+                      Tandai Hadir
+                    </>
+                  )}
                 </button>
-              ) : (
-                <>
-                  <CheckInLocationIndicator location={checkInLocation} />
+              </>
+            )}
 
-                  <button
-                    type="button"
-                    disabled={
-                      !attendanceAvailable ||
-                      checkingIn ||
-                      hasAttendanceRecord ||
-                      waitingForMentor ||
-                      (!isOnline && checkInLocation.phase !== "ready")
-                    }
-                    onClick={handleCheckIn}
-                    className={`mx-auto flex w-auto items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 ${
-                      !isOnline && checkInLocation.phase === "ready"
-                        ? "scale-105 shadow-lg shadow-primary/30 ring-2 ring-emerald-500/50 ring-offset-2 ring-offset-background"
-                        : ""
-                    }`}
-                  >
-                    {checkingIn ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <>
-                        {!isOnline && checkInLocation.phase === "ready" && (
-                          <CheckCircle2 className="h-4 w-4" />
-                        )}
-                        Tandai Hadir
-                      </>
-                    )}
-                  </button>
-                </>
-              )}
+            {detail.bukti_kehadiran_url && (
+              <a
+                href={detail.bukti_kehadiran_url}
+                target="_blank"
+                rel="noreferrer"
+                className="block text-center text-sm text-primary underline underline-offset-4"
+              >
+                Lihat bukti kehadiran
+              </a>
+            )}
 
-              {detail.bukti_kehadiran_url && (
-                <a
-                  href={detail.bukti_kehadiran_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block text-center text-sm text-primary underline underline-offset-4"
-                >
-                  Lihat bukti kehadiran
-                </a>
-              )}
+            {detail.alasan_absensi_susulan && (
+              <p className="text-xs text-muted-foreground">
+                Alasan pengajuan: {detail.alasan_absensi_susulan}
+              </p>
+            )}
 
-              {detail.alasan_absensi_susulan && (
-                <p className="text-xs text-muted-foreground">
-                  Alasan pengajuan: {detail.alasan_absensi_susulan}
-                </p>
-              )}
-
-              <p className="text-center text-[11px] text-muted-foreground">
-                {error ||
-                  successMessage ||
-                  verificationLabel ||
-                  (hasAttended
-                    ? "Kehadiran Anda sudah tercatat."
-                    : canSubmitLateAttendance
+            <p className="text-center text-[11px] text-muted-foreground">
+              {error ||
+                successMessage ||
+                verificationLabel ||
+                (hasAttended
+                  ? "Kehadiran Anda sudah tercatat."
+                  : canSubmitLateAttendance
                     ? mentorFinished
                       ? "Mentor sudah menutup kelas dan absensi Anda belum tercatat. Silakan ajukan absensi susulan."
                       : "Jadwal telah berakhir dan absensi Anda belum tercatat. Silakan ajukan absensi susulan."
                     : attendanceAvailable && waitingForMentor
-                    ? "Menunggu mentor memulai kelas. Tombol aktif otomatis setelah mentor check-in."
-                    : attendanceAvailable &&
-                      !isOnline &&
-                      checkInLocation.phase !== "ready"
-                    ? "Tombol aktif otomatis saat indikator lokasi siap."
-                    : attendanceAvailable
-                    ? "Anda dapat menandai kehadiran sekarang."
-                    : `Absensi dibuka pukul ${detail.start_time} WIB.`)}
-              </p>
-            </div>
+                      ? "Menunggu mentor memulai kelas. Tombol aktif otomatis setelah mentor check-in."
+                      : attendanceAvailable &&
+                          !isOnline &&
+                          checkInLocation.phase !== "ready"
+                        ? "Tombol aktif otomatis saat indikator lokasi siap."
+                        : attendanceAvailable
+                          ? "Anda dapat menandai kehadiran sekarang."
+                          : `Absensi dibuka pukul ${detail.start_time} WIB.`)}
+            </p>
           </div>
         </DialogContent>
       </Dialog>
@@ -634,7 +611,7 @@ export default function ScheduleDetailDialog({
                   status_verifikasi: "menunggu_verifikasi",
                   kehadiran_disahkan: false,
                 }
-              : current
+              : current,
           );
 
           setCheckedIn(false);

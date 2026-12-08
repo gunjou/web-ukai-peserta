@@ -1,15 +1,20 @@
 "use client";
 
-import { Clock, MapPin, Video } from "lucide-react";
+import { Clock, MapPin, Paperclip, Video } from "lucide-react";
 
 import type { Schedule } from "@/types/schedule";
 
 interface Props {
   schedule: Schedule;
   onClick: (schedule: Schedule) => void;
+  lampiranCount?: number;
 }
 
-export default function ScheduleItem({ schedule, onClick }: Props) {
+export default function ScheduleItem({
+  schedule,
+  onClick,
+  lampiranCount = 0,
+}: Props) {
   const isOnline = schedule.meeting_type === "online";
 
   return (
@@ -19,7 +24,7 @@ export default function ScheduleItem({ schedule, onClick }: Props) {
         type="button"
         onClick={() => onClick(schedule)}
         className={`
-          flex w-full cursor-pointer items-center gap-1 rounded-md border px-1.5 py-1 text-left
+          relative flex w-full cursor-pointer items-center gap-1 rounded-md border px-1.5 py-1 text-left
           transition hover:opacity-80 sm:hidden
           ${
             isOnline
@@ -43,6 +48,12 @@ export default function ScheduleItem({ schedule, onClick }: Props) {
         >
           {isOnline ? "Online" : "Offline"}
         </span>
+        {lampiranCount > 0 && (
+          <span
+            aria-label="Ada materi pertemuan"
+            className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-background"
+          />
+        )}
       </button>
 
       {/* TABLET / DESKTOP */}
@@ -79,40 +90,26 @@ export default function ScheduleItem({ schedule, onClick }: Props) {
         </div>
 
         {/* TIME */}
-        <div className="mt-1 flex items-center gap-1 text-[8px] text-muted-foreground sm:text-[10px]">
+        <div className="mt-1 flex items-center gap-1 text-[10px] font-medium text-muted-foreground">
           <Clock className="h-2.5 w-2.5 shrink-0" />
 
-          <span>
-            {schedule.start_time} - {schedule.end_time} WIB
+          <span className="whitespace-nowrap">
+            {schedule.start_time} - {schedule.end_time}
           </span>
-        </div>
-
-        {/* LOCATION */}
-        <div className="mt-0.5 hidden items-center gap-1 text-[9px] text-muted-foreground sm:flex">
-          {isOnline ? (
-            <>
-              <Video className="h-2.5 w-2.5" />
-              <span>Online</span>
-            </>
-          ) : (
-            <>
-              <MapPin className="h-2.5 w-2.5" />
-              <span className="truncate">
-                {schedule.location || "Lokasi belum tersedia"}
-              </span>
-            </>
+          {lampiranCount > 0 && (
+            <span
+              title={`${lampiranCount} materi pertemuan`}
+              className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded bg-emerald-100 px-1 text-[9px] font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+            >
+              <Paperclip className="h-2.5 w-2.5" />
+              {lampiranCount}
+            </span>
           )}
         </div>
 
         {schedule.topik && (
-          <p className="mt-1 hidden truncate text-[9px] text-muted-foreground sm:block">
-            Topik: {schedule.topik}
-          </p>
-        )}
-
-        {schedule.catatan && (
-          <p className="hidden truncate text-[9px] text-muted-foreground/80 sm:block">
-            Catatan: {schedule.catatan}
+          <p className="mt-1 truncate text-[10px] text-muted-foreground">
+            {schedule.topik}
           </p>
         )}
       </button>

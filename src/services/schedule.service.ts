@@ -1,5 +1,6 @@
 import { apiClient } from "@/lib/api-client";
 import { API_ENDPOINTS } from "@/lib/endpoints";
+import type { Materi } from "@/services/materi.service";
 import type {
   AttendanceStatus,
   Schedule,
@@ -98,6 +99,21 @@ export async function getSchedules(token: string) {
 export async function getScheduleDetail(scheduleId: number, token: string) {
   return apiClient.get<ScheduleDetailResponse>(
     API_ENDPOINTS.SCHEDULE.DETAIL(scheduleId),
+    { token }
+  );
+}
+
+// Lampiran materi jadwal: { "<id_jadwal>": jumlah }
+export async function getScheduleMateriSummary(token: string) {
+  return apiClient.get<{ data: Record<string, number> }>(
+    API_ENDPOINTS.SCHEDULE.MATERI_SUMMARY,
+    { token }
+  );
+}
+
+export async function getScheduleMateri(scheduleId: number, token: string) {
+  return apiClient.get<{ data: Materi[] }>(
+    API_ENDPOINTS.SCHEDULE.MATERI(scheduleId),
     { token }
   );
 }
