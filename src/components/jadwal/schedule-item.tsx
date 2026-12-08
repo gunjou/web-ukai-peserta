@@ -29,7 +29,7 @@ export default function ScheduleItem({
           ${
             isOnline
               ? "border-accent-blue bg-accent-blue/10"
-              : "border-primary bg-[#d38c0e]/20"
+              : "border-primary bg-primary/20"
           }
         `}
         title={schedule.name}
@@ -51,7 +51,7 @@ export default function ScheduleItem({
         {lampiranCount > 0 && (
           <span
             aria-label="Ada materi pertemuan"
-            className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-background"
+            className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-success ring-2 ring-background"
           />
         )}
       </button>
@@ -66,7 +66,7 @@ export default function ScheduleItem({
           ${
             isOnline
               ? "border-accent-blue bg-accent-blue/10 hover:bg-accent-blue/20"
-              : "border-primary bg-[#d38c0e]/20 hover:bg-[#d38c0e]/30"
+              : "border-primary bg-primary/20 hover:bg-primary/30"
           }
         `}
       >
@@ -99,7 +99,7 @@ export default function ScheduleItem({
           {lampiranCount > 0 && (
             <span
               title={`${lampiranCount} materi pertemuan`}
-              className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded bg-emerald-100 px-1 text-[9px] font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+              className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded bg-success/10 px-1 text-[9px] font-semibold text-success"
             >
               <Paperclip className="h-2.5 w-2.5" />
               {lampiranCount}

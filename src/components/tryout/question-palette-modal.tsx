@@ -56,10 +56,10 @@ export default function QuestionPaletteModal({
 
       switch (status) {
         case "benar":
-          return "bg-green-500 text-white border-green-500";
+          return "bg-success text-white border-success";
 
         case "salah":
-          return "bg-red-500 text-white border-red-500";
+          return "bg-destructive text-white border-destructive";
 
         case "kosong":
           return "bg-gray-400 text-white border-gray-400";
@@ -72,11 +72,11 @@ export default function QuestionPaletteModal({
     const answer = answers[question.id];
 
     if (answer?.answer) {
-      return "bg-green-500 text-white border-green-500";
+      return "bg-success text-white border-success";
     }
 
     if (answer?.ragu) {
-      return "bg-yellow-500 text-white border-yellow-500";
+      return "bg-warning text-white border-warning";
     }
 
     return `
@@ -159,28 +159,28 @@ export default function QuestionPaletteModal({
             className="
               rounded-2xl
               border
-              bg-green-500/5
+              bg-success/5
               p-3
               text-center
             "
           >
             <p className="text-xs text-muted-foreground">Dijawab</p>
 
-            <p className="text-xl font-bold text-green-500">{answeredCount}</p>
+            <p className="text-xl font-bold text-success">{answeredCount}</p>
           </div>
 
           <div
             className="
               rounded-2xl
               border
-              bg-yellow-500/5
+              bg-warning/5
               p-3
               text-center
             "
           >
             <p className="text-xs text-muted-foreground">Ragu</p>
 
-            <p className="text-xl font-bold text-yellow-500">{raguCount}</p>
+            <p className="text-xl font-bold text-warning">{raguCount}</p>
           </div>
 
           <div
@@ -280,12 +280,12 @@ export default function QuestionPaletteModal({
           {mode === "tryout" ? (
             <div className="flex flex-wrap gap-4 text-sm">
               <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded-full bg-green-500" />
+                <div className="h-3 w-3 rounded-full bg-success" />
                 <span>Dijawab</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded-full bg-yellow-500" />
+                <div className="h-3 w-3 rounded-full bg-warning" />
                 <span>Ragu</span>
               </div>
 
@@ -297,12 +297,12 @@ export default function QuestionPaletteModal({
           ) : (
             <div className="flex flex-wrap gap-4 text-sm">
               <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded-full bg-green-500" />
+                <div className="h-3 w-3 rounded-full bg-success" />
                 <span>Benar</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded-full bg-red-500" />
+                <div className="h-3 w-3 rounded-full bg-destructive" />
                 <span>Salah</span>
               </div>
 

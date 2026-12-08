@@ -494,17 +494,17 @@ export default function ScheduleDetailDialog({
                 {/* Memuat status kehadiran... */}
               </div>
             ) : hasAttended ? (
-              <div className="flex items-center justify-center gap-2 rounded-xl dark:bg-green-100 px-4 py-2.5 text-sm font-semibold dark:text-green-800 transition-colors bg-green-900/40 text-green-300">
+              <div className="flex items-center justify-center gap-2 rounded-xl bg-success/10 px-4 py-2.5 text-sm font-semibold text-success transition-colors">
                 <CheckCircle2 className="h-4 w-4" />
                 {isLateSubmission ? "Absensi susulan disetujui" : "Hadir"}
               </div>
             ) : isPending ? (
-              <div className="flex items-center justify-center gap-2 rounded-xl dark:bg-amber-100 px-4 py-2.5 text-sm font-semibold dark:text-amber-800 transition-colors bg-amber-900/40 text-amber-300">
+              <div className="flex items-center justify-center gap-2 rounded-xl bg-warning/10 px-4 py-2.5 text-sm font-semibold text-warning transition-colors">
                 <CheckCircle2 className="h-4 w-4" />
                 Absensi susulan berhasil
               </div>
             ) : isRejected ? (
-              <div className="rounded-xl dark:bg-red-100 px-4 py-3 text-sm font-medium dark:text-red-800 transition-colors bg-red-900/40 text-red-300">
+              <div className="rounded-xl bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive transition-colors">
                 Pengajuan absensi susulan ditolak. Silakan hubungi admin untuk
                 informasi lebih lanjut.
               </div>
@@ -515,7 +515,7 @@ export default function ScheduleDetailDialog({
                   setError(null);
                   setLateDialogOpen(true);
                 }}
-                className="mx-auto flex items-center justify-center gap-2 rounded-xl dark:bg-amber-600 px-5 py-2.5 text-sm font-semibold dark:text-white transition-colors dark:hover:bg-amber-700 bg-amber-500 text-[#1f1712] hover:bg-amber-400"
+                className="mx-auto flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors bg-warning text-warning-foreground hover:bg-warning/90"
               >
                 <Clock className="h-4 w-4" />
                 Ajukan Absensi Susulan
@@ -536,7 +536,7 @@ export default function ScheduleDetailDialog({
                   onClick={handleCheckIn}
                   className={`mx-auto flex w-auto items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 ${
                     !isOnline && checkInLocation.phase === "ready"
-                      ? "scale-105 shadow-lg shadow-primary/30 ring-2 ring-emerald-500/50 ring-offset-2 ring-offset-background"
+                      ? "scale-105 shadow-lg shadow-primary/30 ring-2 ring-success/50 ring-offset-2 ring-offset-background"
                       : ""
                   }`}
                 >

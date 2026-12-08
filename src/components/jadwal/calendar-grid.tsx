@@ -82,7 +82,7 @@ export default function CalendarGrid({
                   ${
                     !isCurrentMonth
                       ? "bg-muted text-muted-foreground/50"
-                      : "bg-background hover:bg-[#d38c0e]/20"
+                      : "bg-background hover:bg-primary/20"
                   }
                   ${dayIndex === 6 ? "border-r-0" : ""}
                 `}

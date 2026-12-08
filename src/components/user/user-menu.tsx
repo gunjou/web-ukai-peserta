@@ -19,7 +19,7 @@ import { getAccessToken, clearAuth, clearUser } from "@/lib/auth";
 import { getMe } from "@/services/user.service";
 
 import type { User } from "@/types/user";
-import Swal from "sweetalert2";
+import { notify, confirmDialog } from "@/components/shared/notify";
 
 export default function UserMenu() {
   const router = useRouter();
@@ -45,29 +45,18 @@ export default function UserMenu() {
   }, []);
 
   async function handleLogout() {
-    const result = await Swal.fire({
+    const ok = await confirmDialog({
       title: "Yakin ingin logout?",
       text: "Anda akan keluar dari sesi saat ini",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonText: "Ya, logout",
-      cancelButtonText: "Batal",
-      confirmButtonColor: "#d38c0e",
-      cancelButtonColor: "#6b7280",
-      reverseButtons: true,
+      confirmText: "Ya, logout",
     });
 
-    if (!result.isConfirmed) return;
+    if (!ok) return;
 
     clearAuth();
     clearUser();
 
-    await Swal.fire({
-      icon: "success",
-      title: "Logout berhasil",
-      timer: 1000,
-      showConfirmButton: false,
-    });
+    await notify.success("Logout berhasil", undefined, { timer: 1000 });
 
     router.replace("/login");
   }

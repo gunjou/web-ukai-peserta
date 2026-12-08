@@ -34,9 +34,9 @@ export default function QuestionNavigation({
 
       switch (status) {
         case "benar":
-          return "bg-green-500 text-white border-green-500";
+          return "bg-success text-white border-success";
         case "salah":
-          return "bg-red-500 text-white border-red-500";
+          return "bg-destructive text-white border-destructive";
         case "kosong":
           return "bg-gray-400 text-white border-gray-400";
         default:
@@ -47,11 +47,11 @@ export default function QuestionNavigation({
     const answer = answers[question.id];
 
     if (answer?.answer) {
-      return "bg-green-500 text-white border-green-500";
+      return "bg-success text-white border-success";
     }
 
     if (answer?.ragu) {
-      return "bg-yellow-500 text-white border-yellow-500";
+      return "bg-warning text-white border-warning";
     }
 
     return `

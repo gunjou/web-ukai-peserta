@@ -64,12 +64,12 @@ export default function TryoutHeader({
                   Soal <span className="text-foreground">{current + 1}</span> /{" "}
                   {total}
                 </span>
-                <span className="flex items-center gap-1 text-green-600 dark:text-green-400 font-medium">
+                <span className="flex items-center gap-1 text-success font-medium">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   {answeredCount}{" "}
                   <span className="hidden sm:inline">Dijawab</span>
                 </span>
-                <span className="flex items-center gap-1 text-yellow-600 dark:text-yellow-400 font-medium">
+                <span className="flex items-center gap-1 text-warning font-medium">
                   <Flag className="h-3.5 w-3.5" />
                   {raguCount} <span className="hidden sm:inline">Ragu</span>
                 </span>
@@ -87,9 +87,9 @@ export default function TryoutHeader({
       font-mono text-sm lg:text-base font-bold shadow-sm shrink-0
       ${
         isCritical
-          ? "border border-red-500 bg-red-500/10 text-red-600"
+          ? "border border-destructive bg-destructive/10 text-destructive"
           : isTimeRunningOut
-          ? "border border-yellow-500 bg-yellow-500/10 text-yellow-600"
+          ? "border border-warning bg-warning/10 text-warning"
           : "border bg-card"
       }
     `}
@@ -139,9 +139,9 @@ export default function TryoutHeader({
               h-full transition-all duration-1000
               ${
                 isCritical
-                  ? "bg-red-500"
+                  ? "bg-destructive"
                   : isTimeRunningOut
-                  ? "bg-yellow-500"
+                  ? "bg-warning"
                   : "bg-primary"
               }
             `}

@@ -108,9 +108,9 @@ export default function TryoutFooter({
               onClick={onSubmitPress}
               className="
                 flex flex-[1.5] items-center justify-center gap-2
-                rounded-lg bg-green-600 px-3 py-2.5
+                rounded-lg bg-success px-3 py-2.5
                 text-sm md:text-base font-medium text-white
-                hover:bg-green-700
+                hover:bg-success/90
               "
             >
               <Send className="h-4 w-4" />

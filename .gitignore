@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# dokumentasi lokal (checkpoint, tidak di-commit)
+/docs-local/

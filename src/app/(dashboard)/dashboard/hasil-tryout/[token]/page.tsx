@@ -30,7 +30,7 @@ export default function TryoutResultDetailPage() {
       const token = localStorage.getItem("access_token");
       if (!token) return;
       const result = await getTryoutReport(attemptToken, token);
-      setQuestions(result.data);
+      setQuestions(result.data ?? []);
       setTryoutTitle(result.meta?.additional?.title ?? "");
     } catch (error) {
       console.error(error);
@@ -130,11 +130,11 @@ export default function TryoutResultDetailPage() {
             {/* Legend */}
             <div className="mb-4 space-y-2 text-xs shrink-0">
               <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded bg-green-500" />
+                <div className="h-3 w-3 rounded bg-success" />
                 <span>Benar</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded bg-red-500" />
+                <div className="h-3 w-3 rounded bg-destructive" />
                 <span>Salah</span>
               </div>
               <div className="flex items-center gap-2">
@@ -167,9 +167,9 @@ export default function TryoutResultDetailPage() {
                 h-10 w-10 rounded-xl flex items-center justify-center font-bold text-lg
                 ${
                   question.status === "benar"
-                    ? "bg-green-500/10 text-green-600"
+                    ? "bg-success/10 text-success"
                     : question.status === "salah"
-                    ? "bg-red-500/10 text-red-600"
+                    ? "bg-destructive/10 text-destructive"
                     : "bg-gray-500/10 text-gray-500"
                 }
               `}
@@ -185,9 +185,9 @@ export default function TryoutResultDetailPage() {
                 <span
                   className={
                     question.status === "benar"
-                      ? "text-green-600"
+                      ? "text-success"
                       : question.status === "salah"
-                      ? "text-red-600"
+                      ? "text-destructive"
                       : "text-gray-500"
                   }
                 >
@@ -195,7 +195,7 @@ export default function TryoutResultDetailPage() {
                 </span>
               </p>
               {question.is_ragu && (
-                <p className="text-xs text-yellow-600 flex items-center gap-1 mt-0.5">
+                <p className="text-xs text-warning flex items-center gap-1 mt-0.5">
                   <Flag className="h-3 w-3" />
                   Ditandai Ragu
                 </p>
@@ -232,9 +232,9 @@ export default function TryoutResultDetailPage() {
                       flex gap-3 rounded-2xl border-2 p-4 transition-colors
                       ${
                         isCorrect
-                          ? "border-green-500 bg-green-500/10"
+                          ? "border-success bg-success/10"
                           : isWrong
-                          ? "border-red-500 bg-red-500/10"
+                          ? "border-destructive bg-destructive/10"
                           : "border-border bg-background"
                       }
                     `}
@@ -245,9 +245,9 @@ export default function TryoutResultDetailPage() {
                         rounded-xl font-bold text-sm
                         ${
                           isCorrect
-                            ? "bg-green-600 text-white"
+                            ? "bg-success text-white"
                             : isWrong
-                            ? "bg-red-600 text-white"
+                            ? "bg-destructive text-white"
                             : "bg-muted text-muted-foreground"
                         }
                       `}
@@ -257,12 +257,12 @@ export default function TryoutResultDetailPage() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm">{question.pilihan[option]}</p>
                       {isCorrect && (
-                        <p className="text-xs text-green-600 font-medium mt-1">
+                        <p className="text-xs text-success font-medium mt-1">
                           ✓ Jawaban Benar
                         </p>
                       )}
                       {isWrong && (
-                        <p className="text-xs text-red-600 font-medium mt-1">
+                        <p className="text-xs text-destructive font-medium mt-1">
                           ✗ Jawaban Anda
                         </p>
                       )}

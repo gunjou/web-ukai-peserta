@@ -107,13 +107,13 @@ export default function LateAttendanceDialog({
               htmlFor="late-attendance-file"
               className="text-sm font-medium"
             >
-              Foto bukti kehadiran <span className="text-red-500">*</span>
+              Foto bukti kehadiran <span className="text-destructive">*</span>
             </label>
             <label
               htmlFor="late-attendance-file"
               className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed p-3 transition hover:bg-muted/50"
             >
-              <Upload className="h-5 w-5 shrink-0 text-amber-600" />
+              <Upload className="h-5 w-5 shrink-0 text-warning" />
               <span className="min-w-0 text-sm">
                 <span className="block truncate font-medium">
                   {file?.name ?? "Pilih foto"}
@@ -146,12 +146,12 @@ export default function LateAttendanceDialog({
               rows={3}
               maxLength={1000}
               placeholder="Tuliskan alasan pengajuan..."
-              className="w-full resize-y rounded-lg border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full resize-y rounded-lg border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-warning"
             />
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-destructive">
               {error}
             </p>
           )}
@@ -168,7 +168,7 @@ export default function LateAttendanceDialog({
             <button
               type="submit"
               disabled={!file || loading}
-              className="flex items-center gap-2 rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center gap-2 rounded-lg bg-warning px-3 py-2 text-sm font-semibold text-white transition hover:bg-warning/90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               {loading ? "Mengirim..." : "Kirim Pengajuan"}

@@ -12,7 +12,7 @@ import {
 import { useState } from "react";
 import { changePassword } from "@/services/user.service";
 import { getAccessToken } from "@/lib/auth";
-import Swal from "sweetalert2";
+import { notify } from "@/components/shared/notify";
 import { Eye, EyeOff, X } from "lucide-react";
 
 interface Props {
@@ -33,21 +33,11 @@ export default function ChangePasswordModal({ open, onClose }: Props) {
 
   async function handleSubmit() {
     if (!oldPassword || !newPassword || !confirmPassword) {
-      return await Swal.fire({
-        icon: "error",
-        title: "Error",
-        text: "Semua field wajib diisi",
-        timer: 1500,
-      });
+      return await notify.error("Error", "Semua field wajib diisi", { timer: 1500 });
     }
 
     if (newPassword !== confirmPassword) {
-      return await Swal.fire({
-        icon: "error",
-        title: "Error",
-        text: "Konfirmasi password tidak sama",
-        timer: 1500,
-      });
+      return await notify.error("Error", "Konfirmasi password tidak sama", { timer: 1500 });
     }
 
     try {
@@ -64,13 +54,7 @@ export default function ChangePasswordModal({ open, onClose }: Props) {
         token,
       );
 
-      await Swal.fire({
-        icon: "success",
-        title: "Berhasil",
-        timer: 1000,
-        text: "Password berhasil diubah",
-        confirmButtonColor: "#d38c0e",
-      });
+      await notify.success("Berhasil", "Password berhasil diubah", { timer: 1000 });
 
       setOldPassword("");
       setNewPassword("");
@@ -78,16 +62,13 @@ export default function ChangePasswordModal({ open, onClose }: Props) {
 
       onClose();
     } catch (e: unknown) {
-      await Swal.fire({
-        icon: "error",
-        title: "Error",
-        text:
-          typeof e === "object" && e !== null && "message" in e
-            ? String((e as { message: string }).message)
-            : "Terjadi kesalahan",
-        confirmButtonColor: "#a11d1d",
-        timer: 1500,
-      });
+      await notify.error(
+        "Error",
+        typeof e === "object" && e !== null && "message" in e
+          ? String((e as { message: string }).message)
+          : "Terjadi kesalahan",
+        { timer: 1500 },
+      );
     } finally {
       setLoading(false);
     }

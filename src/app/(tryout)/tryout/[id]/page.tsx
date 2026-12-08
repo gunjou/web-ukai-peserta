@@ -43,7 +43,7 @@ export default function TryoutDetailPage() {
 
         const result = await getTryouts(token);
 
-        const found = result.data.find((t: Tryout) => t.id === tryoutId);
+        const found = (result.data ?? []).find((t: Tryout) => t.id === tryoutId);
 
         setTryout(found ?? null);
       } catch (error) {
@@ -277,8 +277,8 @@ export default function TryoutDetailPage() {
             </div>
 
             {isDisabled && (
-              <div className="rounded-lg border border-yellow-500/50 bg-yellow-500/10 p-4">
-                <p className="text-sm text-yellow-600 dark:text-yellow-400">
+              <div className="rounded-lg border border-warning/50 bg-warning/10 p-4">
+                <p className="text-sm text-warning">
                   {tryout.status === "upcoming"
                     ? "Tryout belum dimulai. Silakan tunggu waktu mulai."
                     : tryout.status === "closed"

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 import { Eye, EyeOff } from "lucide-react";
 
-import Swal from "sweetalert2";
+import { notify } from "@/components/shared/notify";
 import Image from "next/image";
 import ThemeToggle from "@/components/shared/theme-toggle";
 import { login } from "@/services/auth.service";
@@ -52,15 +52,7 @@ export default function LoginPage() {
         console.error("Failed fetch user:", e);
       }
 
-      Swal.fire({
-        icon: "success",
-        title: "Login Berhasil",
-        text: "Selamat datang kembali",
-        confirmButtonColor: "#d38c0e",
-        background: "#2b0f0f",
-        color: "#ffffff",
-        timer: 1000,
-      });
+      notify.success("Login Berhasil", "Selamat datang kembali", { timer: 1000 });
 
       setTimeout(() => {
         router.push("/dashboard/modul-materi");
@@ -68,15 +60,7 @@ export default function LoginPage() {
 
       // nanti redirect
     } catch (error: unknown) {
-      Swal.fire({
-        icon: "error",
-        title: "Login Gagal",
-        text: (error as Error).message || "Terjadi kesalahan",
-        confirmButtonColor: "#a11d1d",
-        background: "#2b0f0f",
-        color: "#ffffff",
-        timer: 1500,
-      });
+      notify.error("Login Gagal", (error as Error).message || "Terjadi kesalahan", { timer: 1500 });
     } finally {
       setLoading(false);
     }

@@ -395,19 +395,19 @@ export default function GrafikNilaiPercobaan() {
                             />
                             <Tooltip
                               contentStyle={{
-                                backgroundColor: "hsl(var(--card))",
-                                borderColor: "hsl(var(--border))",
+                                backgroundColor: "var(--card)",
+                                borderColor: "var(--border)",
                                 borderRadius: "8px",
                                 boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
                                 padding: "8px 12px",
-                                color: "hsl(var(--card-foreground))",
+                                color: "var(--card-foreground)",
                               }}
                               labelStyle={{
-                                color: "hsl(var(--card-foreground))",
+                                color: "var(--card-foreground)",
                                 fontWeight: "600",
                               }}
                               itemStyle={{
-                                color: "hsl(var(--primary))",
+                                color: "var(--primary)",
                                 fontSize: "13px",
                               }}
                               formatter={(value: any) => [value, "Nilai"]}
@@ -418,15 +418,15 @@ export default function GrafikNilaiPercobaan() {
                             <Line
                               type="monotone"
                               dataKey="score"
-                              stroke="#0ea5e9"
+                              stroke="var(--chart-1)"
                               strokeWidth={3}
                               dot={{
-                                fill: "#0ea5e9",
+                                fill: "var(--chart-1)",
                                 r: 5,
                               }}
                               activeDot={{
                                 r: 7,
-                                fill: "#0284c7",
+                                fill: "var(--chart-2)",
                               }}
                               name="Nilai"
                             />
@@ -484,19 +484,19 @@ export default function GrafikNilaiPercobaan() {
                             />
                             <Tooltip
                               contentStyle={{
-                                backgroundColor: "hsl(var(--card))",
-                                borderColor: "hsl(var(--border))",
+                                backgroundColor: "var(--card)",
+                                borderColor: "var(--border)",
                                 borderRadius: "8px",
                                 boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
                                 padding: "8px 12px",
-                                color: "hsl(var(--card-foreground))",
+                                color: "var(--card-foreground)",
                               }}
                               labelStyle={{
-                                color: "hsl(var(--card-foreground))",
+                                color: "var(--card-foreground)",
                                 fontWeight: "600",
                               }}
                               itemStyle={{
-                                color: "hsl(var(--primary))",
+                                color: "var(--primary)",
                                 fontSize: "13px",
                               }}
                               formatter={(value: any) => [value, "Nilai"]}
@@ -506,7 +506,7 @@ export default function GrafikNilaiPercobaan() {
                             />
                             <Bar
                               dataKey="score"
-                              fill="#0ea5e9"
+                              fill="var(--chart-1)"
                               radius={[6, 6, 0, 0]}
                               name="Nilai"
                             >
@@ -515,8 +515,8 @@ export default function GrafikNilaiPercobaan() {
                                   key={`bar-cell-${idx}`}
                                   fill={
                                     entry.score === stats.tertinggi
-                                      ? "#10b981"
-                                      : "#0ea5e9"
+                                      ? "var(--success)"
+                                      : "var(--chart-1)"
                                   }
                                 />
                               ))}
@@ -573,12 +573,12 @@ export default function GrafikNilaiPercobaan() {
                               <td className="px-4 py-3 text-right">
                                 <div className="flex justify-end gap-2">
                                   {isHighest && (
-                                    <span className="inline-flex items-center rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                                    <span className="inline-flex items-center rounded-full bg-success/10 px-2 py-1 text-xs font-medium text-success">
                                       Tertinggi
                                     </span>
                                   )}
                                   {isLowest && chartData.length > 1 && (
-                                    <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-1 text-xs font-medium text-red-700 dark:bg-red-900/30 dark:text-red-400">
+                                    <span className="inline-flex items-center rounded-full bg-destructive/10 px-2 py-1 text-xs font-medium text-destructive">
                                       Terendah
                                     </span>
                                   )}
@@ -697,8 +697,8 @@ function StatCard({
         className={`text-2xl font-bold tracking-tight ${
           isPositive !== undefined
             ? isPositive
-              ? "text-green-600 dark:text-green-400"
-              : "text-red-600 dark:text-red-400"
+              ? "text-success"
+              : "text-destructive"
             : ""
         }`}
       >

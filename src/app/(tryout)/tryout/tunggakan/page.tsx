@@ -37,7 +37,8 @@ export default function TryoutArrearsPage() {
 
       try {
         const response = await getTryoutArrears(token);
-        setData(response.data);
+        // daftar tryout bisa null bila tidak ada tunggakan
+        setData(response.data && { ...response.data, tryouts: response.data.tryouts ?? [] });
       } catch (fetchError) {
         console.error("Fetch tryout arrears error:", fetchError);
         setError(true);
@@ -95,7 +96,7 @@ export default function TryoutArrearsPage() {
               <div>
                 <div className="flex items-center gap-3">
                   <CircleAlert
-                    className="size-6 text-amber-600"
+                    className="size-6 text-warning"
                     aria-hidden="true"
                   />
                   <h1 className="font-heading text-xl font-bold tracking-tight">
@@ -219,8 +220,8 @@ export default function TryoutArrearsPage() {
                             <td
                               className={`px-4 py-4 text-right font-semibold tabular-nums ${
                                 tryout.tunggakan > 0
-                                  ? "text-amber-700 dark:text-amber-300"
-                                  : "text-emerald-700 dark:text-emerald-300"
+                                  ? "text-warning"
+                                  : "text-success"
                               }`}
                             >
                               {tryout.tunggakan}
@@ -319,9 +320,9 @@ function SummaryCard({
   const toneClass = {
     neutral: "bg-muted/60 text-muted-foreground",
     success:
-      "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300",
+      "bg-success/10 text-success",
     warning:
-      "bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300",
+      "bg-warning/10 text-warning",
   }[tone];
 
   return (

@@ -107,11 +107,14 @@ export async function getMateriProgressByType(
   const openedIds = new Set(getOpenedMateriIds());
   const results = await Promise.allSettled(
     moduleIds.map((moduleId) =>
-      getMateriByModul(String(moduleId), type, token).then((result) => ({
-        moduleId,
-        total: result.data.length,
-        opened: result.data.filter((materi) => openedIds.has(materi.id)).length,
-      }))
+      getMateriByModul(String(moduleId), type, token).then((result) => {
+        const list = result.data ?? [];
+        return {
+          moduleId,
+          total: list.length,
+          opened: list.filter((materi) => openedIds.has(materi.id)).length,
+        };
+      })
     )
   );
 

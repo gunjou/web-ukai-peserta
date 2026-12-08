@@ -359,7 +359,7 @@ export default function TryoutAttemptPage() {
     return (
       <div className="flex h-screen items-center justify-center bg-background p-4">
         <div className="text-center space-y-4 max-w-sm">
-          <div className="text-red-600">
+          <div className="text-destructive">
             <svg
               className="w-12 h-12 mx-auto"
               fill="none"
@@ -441,12 +441,12 @@ export default function TryoutAttemptPage() {
             <h2 className="mb-5 text-lg font-bold">Navigasi Soal</h2>
             <div className="mb-4 space-y-2 text-xs">
               <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded bg-green-500" />
+                <div className="h-3 w-3 rounded bg-success" />
                 <span>Dijawab</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded bg-yellow-500" />
+                <div className="h-3 w-3 rounded bg-warning" />
                 <span>Ragu-ragu</span>
               </div>
 
@@ -545,7 +545,7 @@ export default function TryoutAttemptPage() {
                 {
                   label: "Dijawab",
                   value: Object.values(answers).filter((a) => a?.answer).length,
-                  color: "bg-green-500/10 text-green-600 dark:text-green-400",
+                  color: "bg-success/10 text-success",
                 },
                 {
                   label: "Kosong",
@@ -558,7 +558,7 @@ export default function TryoutAttemptPage() {
                   label: "Ragu",
                   value: Object.values(answers).filter((a) => a?.ragu).length,
                   color:
-                    "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400",
+                    "bg-warning/10 text-warning",
                 },
               ].map((stat) => (
                 <div
@@ -624,11 +624,11 @@ export default function TryoutAttemptPage() {
                 className="
             flex-1
             rounded-xl
-            bg-red-500
+            bg-destructive
             py-2.5
             font-medium
             text-white
-            hover:bg-red-600
+            hover:bg-destructive/90
             disabled:opacity-50
           "
               >

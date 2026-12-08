@@ -475,7 +475,7 @@ export default function ScientificCalculator({ onClose }: Props) {
     num: "bg-card border border-border text-foreground hover:bg-muted text-sm font-medium",
     op: "bg-muted text-foreground hover:bg-muted/70 text-sm font-medium",
     clear:
-      "bg-red-500/15 text-red-600 dark:text-red-400 hover:bg-red-500/25 font-bold text-sm",
+      "bg-destructive/15 text-destructive hover:bg-destructive/25 font-bold text-sm",
     operator:
       "bg-orange-500/15 text-orange-600 dark:text-orange-400 hover:bg-orange-500/25 text-sm font-bold",
     equals:
@@ -594,7 +594,7 @@ export default function ScientificCalculator({ onClose }: Props) {
           </button>
           <button
             onClick={onClose}
-            className="rounded-lg p-1 hover:bg-red-500/15 hover:text-red-500 transition-colors"
+            className="rounded-lg p-1 hover:bg-destructive/15 hover:text-destructive transition-colors"
           >
             <X className="h-3.5 w-3.5 text-muted-foreground" />
           </button>

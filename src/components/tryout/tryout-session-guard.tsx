@@ -163,14 +163,14 @@ export default function TryoutSessionGuard() {
             {successItems.map((item) => (
               <li
                 key={item.idTryout}
-                className="flex items-center justify-between gap-3 rounded-lg bg-green-500/10 px-3 py-2 text-sm"
+                className="flex items-center justify-between gap-3 rounded-lg bg-success/10 px-3 py-2 text-sm"
               >
                 <div className="min-w-0">
-                  <p className="font-medium text-green-700 dark:text-green-400 truncate">
+                  <p className="font-medium text-success truncate">
                     {item.title}
                   </p>
                   {typeof item.score === "number" && (
-                    <p className="text-green-700 dark:text-green-400 text-xs">
+                    <p className="text-success text-xs">
                       Skor: {item.score}
                     </p>
                   )}
@@ -180,7 +180,7 @@ export default function TryoutSessionGuard() {
                 {successItems.length > 1 && (
                   <button
                     onClick={() => goToResult(item)}
-                    className="shrink-0 rounded-md bg-green-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-700"
+                    className="shrink-0 rounded-md bg-success px-3 py-1.5 text-xs font-medium text-white hover:bg-success/90"
                   >
                     Lihat Hasil
                   </button>
@@ -191,7 +191,7 @@ export default function TryoutSessionGuard() {
         )}
 
         {failedItems.length > 0 && (
-          <div className="rounded-lg bg-yellow-500/10 px-3 py-2 text-sm text-yellow-700 dark:text-yellow-400">
+          <div className="rounded-lg bg-warning/10 px-3 py-2 text-sm text-warning">
             <p className="font-medium mb-1">
               Gagal mengumpulkan otomatis, coba hubungi admin untuk:
             </p>

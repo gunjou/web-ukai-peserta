@@ -416,7 +416,7 @@ export default function StatistikTryoutPage() {
                           <CartesianGrid
                             strokeDasharray="3 3"
                             vertical={false}
-                            stroke="hsl(var(--border))"
+                            stroke="var(--border)"
                           />
                           <XAxis
                             dataKey="title"
@@ -446,20 +446,20 @@ export default function StatistikTryoutPage() {
                           />
                           <Tooltip
                             contentStyle={{
-                              backgroundColor: "hsl(var(--popover))",
-                              borderColor: "hsl(var(--border))",
-                              color: "hsl(var(--popover-foreground))",
+                              backgroundColor: "var(--popover)",
+                              borderColor: "var(--border)",
+                              color: "var(--popover-foreground)",
                               borderRadius: "8px",
                               boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
                               padding: "6px 10px",
                               fontSize: "12px",
                             }}
                             labelStyle={{
-                              color: "hsl(var(--popover-foreground))",
+                              color: "var(--popover-foreground)",
                               fontWeight: "600",
                             }}
                             itemStyle={{
-                              color: "hsl(var(--popover-foreground))",
+                              color: "var(--popover-foreground)",
                               fontSize: "12px",
                             }}
                             formatter={(value: any, _name: any, props: any) => {
@@ -491,8 +491,8 @@ export default function StatistikTryoutPage() {
                                 key={`bar-cell-${idx}`}
                                 fill={
                                   entry.dikerjakan
-                                    ? "#3b82f6"
-                                    : "hsl(var(--muted-foreground) / 0.3)"
+                                    ? "var(--chart-1)"
+                                    : "color-mix(in srgb, var(--muted-foreground) 30%, transparent)"
                                 }
                               />
                             ))}
@@ -507,7 +507,7 @@ export default function StatistikTryoutPage() {
                     <span className="flex items-center gap-1.5">
                       <span
                         className="h-2.5 w-2.5 rounded sm:h-3 sm:w-3"
-                        style={{ backgroundColor: "#3b82f6" }}
+                        style={{ backgroundColor: "var(--chart-1)" }}
                       />
                       <span className="font-medium text-foreground">
                         Sudah dikerjakan (
@@ -652,8 +652,8 @@ function StatCard({
           className={`text-xl font-bold tracking-tight sm:text-2xl ${
             isPositive !== undefined
               ? isPositive
-                ? "text-green-600 dark:text-green-400"
-                : "text-red-600 dark:text-red-400"
+                ? "text-success"
+                : "text-destructive"
               : ""
           }`}
         >

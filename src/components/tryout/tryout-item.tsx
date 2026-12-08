@@ -30,17 +30,17 @@ export default function TryoutItem({ data }: Props) {
       case "ongoing":
         return {
           label: "Ongoing",
-          className: "bg-green-100 text-green-700 border border-green-200",
+          className: "bg-success/10 text-success border border-success/30",
         };
       case "upcoming":
         return {
           label: "Upcoming",
-          className: "bg-yellow-100 text-yellow-700 border border-yellow-200",
+          className: "bg-warning/10 text-warning border border-warning/30",
         };
       case "ended":
         return {
           label: "Ended",
-          className: "bg-red-100 text-red-700 border border-red-200",
+          className: "bg-destructive/10 text-destructive border border-destructive/30",
         };
       default:
         return {
@@ -76,13 +76,13 @@ export default function TryoutItem({ data }: Props) {
   // - hijau  : sudah pernah dikerjakan, masih ada sisa attempt
   // - biru   : belum pernah dikerjakan sama sekali
   const attemptClassName = noAttemptLeft
-    ? "bg-red-50 text-red-600"
+    ? "bg-destructive/10 text-destructive"
     : isDone
-    ? "bg-emerald-50 text-emerald-600"
-    : "bg-blue-50 text-blue-600";
+    ? "bg-success/10 text-success"
+    : "bg-info/10 text-info";
 
   return (
-    <div className="rounded-[8px] border bg-card p-4 transition-all hover:shadow-sm flex flex-col gap-3">
+    <div className="flex h-full flex-col gap-3 rounded-2xl border bg-card p-4 shadow-sm transition hover:shadow-md">
       {/* HEADER: TITLE + STATUS */}
       <div className="flex items-start justify-between gap-3">
         <h2 className="text-base font-semibold leading-snug break-words">
@@ -116,7 +116,7 @@ export default function TryoutItem({ data }: Props) {
       </div>
 
       {/* JADWAL */}
-      <div className="flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
+      <div className="flex items-center gap-2 rounded-lg bg-foreground/[0.04] px-3 py-2 text-xs text-muted-foreground">
         <Calendar className="h-3.5 w-3.5 shrink-0" />
         <span className="truncate">
           {formatShort(data.access_start_at)}
@@ -130,10 +130,10 @@ export default function TryoutItem({ data }: Props) {
         <button
           disabled={noAttemptLeft}
           onClick={() => router.push(`/tryout/${data.id}`)}
-          className={`mt-1 w-full rounded-lg py-2 text-sm font-medium transition-all ${
+          className={`mt-auto w-full rounded-lg py-2 text-sm font-medium transition-all ${
             noAttemptLeft
               ? "bg-muted text-muted-foreground cursor-not-allowed opacity-60"
-              : "bg-primary text-white cursor-pointer hover:bg-primary/90"
+              : "bg-primary text-primary-foreground cursor-pointer hover:bg-primary/90"
           }`}
         >
           {noAttemptLeft ? "Selesai" : "Mulai Tryout"}

@@ -1,4 +1,4 @@
-import Swal from "sweetalert2";
+import { notify } from "@/components/shared/notify";
 import { clearAuth } from "./auth";
 
 let isHandling = false;
@@ -9,13 +9,7 @@ export function handleSessionInvalid() {
 
   clearAuth();
 
-  Swal.fire({
-    icon: "warning",
-    title: "Session Berakhir",
-    text: "Akun Anda login di perangkat lain",
-    confirmButtonText: "OK",
-    confirmButtonColor: "#d38c0e",
-  }).then(() => {
+  notify.warning("Session Berakhir", "Akun Anda login di perangkat lain").then(() => {
     window.location.href = "/login";
   });
 }

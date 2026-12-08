@@ -49,7 +49,7 @@ function formatDuration(seconds: number | string | null | undefined) {
 }
 
 function rankBadgeClass(rank: number) {
-  if (rank === 1) return "bg-yellow-100 text-yellow-700 border-yellow-300";
+  if (rank === 1) return "bg-warning/10 text-warning border-warning/30";
   if (rank === 2) return "bg-gray-100 text-gray-700 border-gray-300";
   if (rank === 3) return "bg-orange-100 text-orange-700 border-orange-300";
   return "bg-muted text-muted-foreground border-transparent";
@@ -178,7 +178,7 @@ export default function LeaderboardClassPage() {
 
             <div className="min-w-0">
               <h1 className="flex items-center gap-2 text-2xl font-bold truncate">
-                <Trophy className="h-6 w-6 text-yellow-500" />
+                <Trophy className="h-6 w-6 text-warning" />
                 Leaderboard
               </h1>
             </div>

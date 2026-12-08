@@ -1,260 +1,159 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import Link from "next/link";
+import { AlertCircle } from "lucide-react";
+
 import EmptyState from "@/components/shared/empty-state";
 import TryoutItem from "@/components/tryout/tryout-item";
-import TryoutSkeleton from "@/components/tryout/tryout-skeleton";
-import { Button } from "@/components/ui/button";
-import { AlertCircle } from "lucide-react";
+import { TryoutGridSkeleton } from "@/components/tryout/tryout-skeleton";
+import {
+  FilterChips,
+  NoResults,
+  Pagination,
+  SearchBox,
+} from "@/components/shared/list-tools";
 
 import { APP_ROUTES } from "@/lib/app-routes";
 import { getTryouts } from "@/services/tryout.service";
 import { Tryout } from "@/types/tryout";
 
-const ITEMS_PER_PAGE = 9;
+const PAGE_SIZES = [9, 18, 36];
 
 type StatusFilter = "all" | "done" | "not_done";
+
+// Sudah dikerjakan jika sisa attempt < max attempt
+const isDone = (t: Tryout) => (t?.remaining_attempt ?? 0) < (t?.max_attempt ?? 0);
 
 export default function TryoutPage() {
   const [tryouts, setTryouts] = useState<Tryout[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [currentPage, setCurrentPage] = useState(1);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    async function fetchTryouts() {
+      try {
+        const token = localStorage.getItem("access_token");
+        if (!token) return;
+
+        const res = await getTryouts(token);
+        setTryouts(res.data ?? []);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    }
     fetchTryouts();
   }, []);
 
-  async function fetchTryouts() {
-    try {
-      const token = localStorage.getItem("access_token");
-      if (!token) return;
-
-      const res = await getTryouts(token);
-      setTryouts(res.data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  const filteredData = useMemo(() => {
+  const searched = useMemo(() => {
     const keyword = search.toLowerCase().trim();
+    return tryouts.filter((t) => (t?.title ?? "").toLowerCase().includes(keyword));
+  }, [search, tryouts]);
 
-    if (!Array.isArray(tryouts)) return [];
-
-    return tryouts.filter((item) => {
-      const matchSearch = (item?.title ?? "").toLowerCase().includes(keyword);
-
-      // Sudah dikerjakan jika sisa attempt < max attempt
-      const remainingAttempt = item?.remaining_attempt ?? 0;
-      const maxAttempt = item?.max_attempt ?? 0;
-      const isDone = remainingAttempt < maxAttempt;
-
-      const matchStatus =
-        statusFilter === "all" ||
-        (statusFilter === "done" && isDone) ||
-        (statusFilter === "not_done" && !isDone);
-
-      return matchSearch && matchStatus;
-    });
-  }, [search, statusFilter, tryouts]);
-
-  // reset ke halaman 1 setiap kali pencarian/filter berubah
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, statusFilter]);
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredData.length / ITEMS_PER_PAGE)
+  const filtered = useMemo(
+    () =>
+      statusFilter === "all"
+        ? searched
+        : searched.filter((t) => isDone(t) === (statusFilter === "done")),
+    [searched, statusFilter]
   );
 
-  const paginatedData = useMemo(() => {
-    const start = (currentPage - 1) * ITEMS_PER_PAGE;
-    return filteredData.slice(start, start + ITEMS_PER_PAGE);
-  }, [filteredData, currentPage]);
-
-  function goToPage(page: number) {
-    const clamped = Math.min(Math.max(page, 1), totalPages);
-    setCurrentPage(clamped);
-  }
-
-  // bikin daftar nomor halaman (dengan ellipsis kalau banyak)
-  function getPageNumbers(): (number | "...")[] {
-    const pages: (number | "...")[] = [];
-    const delta = 1;
-
-    for (let i = 1; i <= totalPages; i++) {
-      if (
-        i === 1 ||
-        i === totalPages ||
-        (i >= currentPage - delta && i <= currentPage + delta)
-      ) {
-        pages.push(i);
-      } else if (pages[pages.length - 1] !== "...") {
-        pages.push("...");
-      }
-    }
-    return pages;
-  }
-
-  const statusOptions: { value: StatusFilter; label: string }[] = [
-    { value: "all", label: "Semua" },
-    { value: "done", label: "Sudah Dikerjakan" },
-    { value: "not_done", label: "Belum Dikerjakan" },
+  const statusOptions = [
+    { value: "all" as const, label: "Semua", count: searched.length },
+    { value: "not_done" as const, label: "Belum Dikerjakan", count: searched.filter((t) => !isDone(t)).length },
+    { value: "done" as const, label: "Sudah Dikerjakan", count: searched.filter(isDone).length },
   ];
 
+  // reset ke halaman 1 setiap kali pencarian/filter/jumlah per halaman berubah
+  useEffect(() => setPage(1), [search, statusFilter, pageSize]);
+
+  const paged = filtered.slice((page - 1) * pageSize, page * pageSize);
+
+  function goTo(p: number) {
+    setPage(p);
+    scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   return (
-    <div className="h-[calc(90vh-64px)] flex flex-col overflow-hidden">
-      <div className="shrink-0 border-b bg-background/80 backdrop-blur">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-4">
-          {/* LEFT: TITLE */}
+    <div className="flex h-full min-h-0 flex-col">
+      {/* HEADER */}
+      <div className="shrink-0 space-y-3 border-b pb-3">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Tryout</h1>
+            <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Tryout</h1>
             <p className="text-sm text-muted-foreground">
               Kerjakan tryout untuk mengukur kemampuan.
             </p>
           </div>
 
-          {/* RIGHT: SEARCH AND ARREARS */}
-          <div className="flex w-full flex-col gap-2 sm:flex-row md:w-auto">
-            <Button
-              asChild
-              className="h-12 rounded-xl border-amber-300 bg-amber-50 text-amber-700 shadow-sm transition-all hover:bg-amber-100 hover:text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-400 dark:hover:bg-amber-950/60"
+          <div className="flex items-center gap-2">
+            <SearchBox value={search} onChange={setSearch} placeholder="Cari tryout..." />
+            <Link
+              href={APP_ROUTES.TRYOUT.ARREARS}
+              title="Lihat Tunggakan"
+              className="inline-flex h-[46px] shrink-0 items-center gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 text-sm font-medium text-warning transition-colors hover:bg-warning/15 sm:px-4"
             >
-              <Link
-                href={APP_ROUTES.TRYOUT.ARREARS}
-                className="flex items-center gap-2"
-              >
-                <AlertCircle className="h-5 w-5" />
-                <span>Lihat Tunggakan</span>
-              </Link>
-            </Button>
-
-            <input
-              type="text"
-              placeholder="Cari tryout..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl border bg-background px-4 py-3 text-sm shadow-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:w-80"
-            />
+              <AlertCircle className="h-4 w-4" />
+              <span className="hidden sm:inline">Tunggakan</span>
+            </Link>
           </div>
         </div>
 
-        {/* STATUS FILTER TABS */}
-        <div className="flex items-center gap-2 pb-4">
-          {statusOptions.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => setStatusFilter(opt.value)}
-              className={`
-                rounded-full border px-4 py-1.5 text-sm transition
-                ${
-                  statusFilter === opt.value
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "hover:bg-muted"
-                }
-              `}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex-1 overflow-y-auto px-4 py-5">
-        {loading ? (
-          <TryoutSkeleton />
-        ) : filteredData.length === 0 ? (
-          <EmptyState
-            title="Belum Ada Tryout"
-            description={
-              statusFilter === "done"
-                ? "Belum ada tryout yang sudah kamu kerjakan."
-                : statusFilter === "not_done"
-                ? "Semua tryout sudah kamu kerjakan."
-                : "Tryout belum tersedia untuk akun Anda."
-            }
-          />
-        ) : (
-          <>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {paginatedData.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-[16px] border bg-card p-4 shadow-sm hover:shadow-md transition h-full"
-                >
-                  <TryoutItem data={item} />
-                </div>
-              ))}
-            </div>
-
-            {/* PAGINATION */}
-            <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
-              <p className="text-sm text-muted-foreground">
-                Halaman {currentPage} dari {totalPages} ({filteredData.length}{" "}
-                hasil)
-              </p>
-
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => goToPage(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className="
-                      rounded-lg border px-3 py-2 text-sm
-                      disabled:opacity-40 disabled:cursor-not-allowed
-                      hover:bg-muted transition
-                    "
-                >
-                  Sebelumnya
-                </button>
-
-                {getPageNumbers().map((page, idx) =>
-                  page === "..." ? (
-                    <span
-                      key={`ellipsis-${idx}`}
-                      className="px-2 text-sm text-muted-foreground select-none"
-                    >
-                      ...
-                    </span>
-                  ) : (
-                    <button
-                      key={page}
-                      onClick={() => goToPage(page)}
-                      className={`
-                          h-9 w-9 rounded-lg text-sm border transition
-                          ${
-                            page === currentPage
-                              ? "bg-primary text-primary-foreground border-primary"
-                              : "hover:bg-muted"
-                          }
-                        `}
-                    >
-                      {page}
-                    </button>
-                  )
-                )}
-
-                <button
-                  onClick={() => goToPage(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className="
-                      rounded-lg border px-3 py-2 text-sm
-                      disabled:opacity-40 disabled:cursor-not-allowed
-                      hover:bg-muted transition
-                    "
-                >
-                  Selanjutnya
-                </button>
-              </div>
-            </div>
-          </>
+        {!loading && tryouts.length > 0 && (
+          <FilterChips options={statusOptions} value={statusFilter} onChange={setStatusFilter} />
         )}
       </div>
+
+      {/* KONTEN */}
+      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto py-4">
+        {loading ? (
+          <TryoutGridSkeleton />
+        ) : tryouts.length === 0 ? (
+          <EmptyState title="Belum Ada Tryout" description="Tryout belum tersedia untuk akun Anda." />
+        ) : filtered.length === 0 ? (
+          <NoResults
+            title="Tryout tidak ditemukan"
+            text={
+              search
+                ? `Tidak ada tryout yang cocok dengan "${search}".`
+                : statusFilter === "done"
+                  ? "Belum ada tryout yang sudah kamu kerjakan."
+                  : "Semua tryout sudah kamu kerjakan."
+            }
+            actionLabel="Tampilkan semua tryout"
+            onReset={() => {
+              setSearch("");
+              setStatusFilter("all");
+            }}
+          />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {paged.map((item) => (
+              <TryoutItem key={item.id} data={item} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* PAGINATION: selalu terlihat di bawah */}
+      {!loading && filtered.length > 0 && (
+        <div className="shrink-0 border-t pt-3">
+          <Pagination
+            page={page}
+            pageSize={pageSize}
+            total={filtered.length}
+            pageSizeOptions={PAGE_SIZES}
+            onPageChange={goTo}
+            onPageSizeChange={setPageSize}
+          />
+        </div>
+      )}
     </div>
   );
 }

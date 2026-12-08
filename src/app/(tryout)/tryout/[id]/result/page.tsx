@@ -89,9 +89,9 @@ export default function TryoutResultPage() {
   const kosongPct = total ? (kosong / total) * 100 : 0;
 
   const getScoreClass = (score: number) => {
-    if (score >= 75) return "text-green-600";
-    if (score >= 50) return "text-yellow-600";
-    return "text-red-600";
+    if (score >= 75) return "text-success";
+    if (score >= 50) return "text-warning";
+    return "text-destructive";
   };
 
   const getScoreLabel = (score: number) => {
@@ -147,12 +147,12 @@ export default function TryoutResultPage() {
                 {
                   label: "Benar",
                   value: benar,
-                  color: "bg-green-500/10 text-green-600 dark:text-green-400",
+                  color: "bg-success/10 text-success",
                 },
                 {
                   label: "Salah",
                   value: salah,
-                  color: "bg-red-500/10 text-red-600 dark:text-red-400",
+                  color: "bg-destructive/10 text-destructive",
                 },
                 {
                   label: "Kosong",
@@ -163,7 +163,7 @@ export default function TryoutResultPage() {
                   label: "Ragu",
                   value: ragu,
                   color:
-                    "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400",
+                    "bg-warning/10 text-warning",
                 },
               ].map((stat) => (
                 <div
@@ -186,9 +186,9 @@ export default function TryoutResultPage() {
 
           <div className="overflow-hidden rounded-full bg-muted">
             <div className="flex h-3 md:h-4">
-              <div className="bg-green-500" style={{ width: `${benarPct}%` }} />
+              <div className="bg-success" style={{ width: `${benarPct}%` }} />
 
-              <div className="bg-red-500" style={{ width: `${salahPct}%` }} />
+              <div className="bg-destructive" style={{ width: `${salahPct}%` }} />
 
               <div className="bg-gray-400" style={{ width: `${kosongPct}%` }} />
             </div>

@@ -12,6 +12,8 @@ export default function ThemeToggle() {
 
   return (
     <button
+      type="button"
+      aria-label="Ganti tema terang/gelap"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="
         flex
@@ -27,7 +29,9 @@ export default function ThemeToggle() {
         hover:bg-muted
       "
     >
-      {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      {/* Kedua ikon dirender; CSS `dark:` memilih yang tampil agar HTML server & client sama */}
+      <Sun className="hidden h-5 w-5 dark:block" />
+      <Moon className="h-5 w-5 dark:hidden" />
     </button>
   );
 }
