@@ -2,12 +2,13 @@
 
 ## Sekarang
 - Status: **dukungan Booster selesai** & lolos uji browser 2026-12-10 (peserta uji, data uji 0).
-- Di-commit 2026-12-10 (lokal, belum push). File yang sengaja tidak di-commit user tetap dibiarkan.
-- Langkah persis berikutnya: push & deploy (dengan izin).
+- Di-commit 2026-12-10 (sudah di-push ke origin/main 2026-12-10). File yang sengaja tidak di-commit user tetap dibiarkan.
+- Langkah persis berikutnya: deploy manual oleh user setelah backend.
 
 ## Todo
 - [x] Commit 2026-12-10
-- [ ] Push & deploy (dengan izin)
+- [x] Push 2026-12-10
+- [ ] Deploy (manual oleh user)
 - [ ] Ditunda, hanya bila client minta: leaderboard tryout booster (backend Go `GetLeaderboard` sengaja tidak diubah)
 
 ## Selesai
