@@ -49,7 +49,12 @@ export function toSchedule(item: ScheduleApiItem): Schedule {
   return {
     id: item.id_jadwal,
     date: item.tanggal_efektif,
-    name: item.nama_kelas || item.nama_kelompok,
+    name:
+      item.nama_kelas ||
+      item.nama_kelompok ||
+      item.nama_booster_kelompok ||
+      item.nama_booster ||
+      "",
 
     start_time: item.waktu_mulai_efektif.slice(0, 5),
     end_time: item.waktu_selesai_efektif.slice(0, 5),
