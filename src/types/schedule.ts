@@ -47,8 +47,6 @@ export interface ScheduleApiItem {
   nama_kelompok: string;
   id_booster?: number | null;
   nama_booster?: string | null;
-  id_booster_kelompok?: number | null;
-  nama_booster_kelompok?: string | null;
   id_mentor: number;
   nama_mentor: string;
   nickname_mentor: string;

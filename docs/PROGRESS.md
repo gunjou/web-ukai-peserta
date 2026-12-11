@@ -1,6 +1,7 @@
 # Progres — web-ukai-peserta
 
 ## Sekarang
+- **2026-12-11: kelompok booster dihapus** — field `id_booster_kelompok`/`nama_booster_kelompok` dihapus dari `types/schedule.ts` & `schedule.service.ts`. `tsc` OK. Di-commit & push 2026-12-11.
 - Status: **dukungan Booster selesai** & lolos uji browser 2026-12-10 (peserta uji, data uji 0).
 - Di-commit 2026-12-10 (sudah di-push ke origin/main 2026-12-10). File yang sengaja tidak di-commit user tetap dibiarkan.
 - Langkah persis berikutnya: deploy manual oleh user setelah backend.

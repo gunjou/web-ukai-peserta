@@ -52,7 +52,6 @@ export function toSchedule(item: ScheduleApiItem): Schedule {
     name:
       item.nama_kelas ||
       item.nama_kelompok ||
-      item.nama_booster_kelompok ||
       item.nama_booster ||
       "",
 
